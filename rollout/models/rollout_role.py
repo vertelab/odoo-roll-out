@@ -17,17 +17,16 @@ class RolloutRole(models.Model):
     required_skill_ids = fields.One2many(
         'rollout.role.skill', 'role_id', string='Required Skills')
 
-    # Required courses (via website_slides / LMS bridge)
-    required_course_ids = fields.Many2many(
-        'slide.channel', 'rollout_role_required_course_rel', 'role_id', 'course_id',
-        string='Required Courses',
-        help='LMS courses required for this role')
-
-    # Required badges (via gamification bridge)
-    required_badge_ids = fields.Many2many(
-        'gamification.badge', 'rollout_role_required_badge_rel', 'role_id', 'badge_id',
-        string='Required Badges',
-        help='Gamification badges required for this role')
+    # `required_course_ids` (slide.channel) och `required_badge_ids`
+    # (gamification.badge) låg här men flyttades till bryggmodulerna
+    # (2026-11-27): rollout är "fully standalone" och beror varken på
+    # website_slides eller gamification. Ett Many2many mot en modell som inte
+    # finns när registret byggs skriver `_unknown` i
+    # ir_model_fields.relation, och den posten rättas aldrig av en senare
+    # uppgradering (Odoo vägrar ändra basfält via ORM).
+    #
+    #   rollout_lms           (depends: rollout, website_slides)
+    #   rollout_gamification  (depends: rollout, gamification)
 
     # Task templates for onboarding
     task_template_ids = fields.One2many(

@@ -32,13 +32,13 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="Required Courses">
-                            <field name="required_course_ids" widget="many2many_tags"/>
-                        </page>
-                        <page string="Required Badges">
-                            <field name="required_badge_ids" widget="many2many_tags"/>
-                        </page>
-                        <page string="Task Templates">
+                        <!-- "Required Courses" och "Required Badges" låg här
+                             men flyttades 2026-11-27 till bryggmodulerna
+                             rollout_lms / rollout_gamification: fälten pekar
+                             på slide.channel respektive gamification.badge,
+                             som rollout inte beror på. Sidorna läggs till av
+                             bryggorna när modellerna finns. -->
+                        <page string="Task Templates" name="task_templates">
                             <field name="task_template_ids">
                                 <list editable="bottom">
                                     <field name="sequence" widget="handle"/>

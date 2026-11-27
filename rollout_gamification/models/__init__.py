@@ -6,6 +6,15 @@ from odoo import models, fields, api
 class RolloutRole(models.Model):
     _inherit = 'rollout.role'
 
+    # Flyttat från `rollout` 2026-11-27: comodel `gamification.badge` finns
+    # bara när gamification är installerad, och `rollout` är standalone. Utan
+    # modellen skrevs `_unknown` i ir_model_fields.relation — och den posten
+    # rättas aldrig av en senare uppgradering.
+    required_badge_ids = fields.Many2many(
+        'gamification.badge', 'rollout_role_required_badge_rel', 'role_id', 'badge_id',
+        string='Required Badges',
+        help='Gamification badges required for this role')
+
     challenge_id = fields.Many2one(
         'gamification.challenge', string='Linked Challenge')
 

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Rollens badge-flik. Låg i rollout/views/rollout_role_views.xml men
+         flyttades hit 2026-11-27: fältet pekar på gamification.badge, som bara
+         finns när gamification är installerad. -->
+    <record id="view_rollout_role_form_gamification" model="ir.ui.view">
+        <field name="name">rollout.role.form.gamification</field>
+        <field name="model">rollout.role</field>
+        <field name="inherit_id" ref="rollout.view_rollout_role_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='task_templates']" position="before">
+                <page string="Required Badges" name="required_badges">
+                    <field name="required_badge_ids" widget="many2many_tags"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
