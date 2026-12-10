@@ -19,6 +19,8 @@ class TestSurveyBridge(TransactionCase):
             'name': 'Survey Test User',
             'login': 'survey_test_user',
             'partner_id': self.partner.id,
+            'company_id': self.env.company.id,
+            'company_ids': [(6, 0, [self.env.company.id])],
         })
         self.project = self.env['rollout.project'].create({
             'name': 'Test Rollout Project',

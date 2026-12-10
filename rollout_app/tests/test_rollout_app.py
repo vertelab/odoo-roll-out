@@ -20,11 +20,20 @@ class TestRolloutApp(TransactionCase):
         cls.AppLine = cls.env['rollout.app.line']
 
         cls.user_a = cls.env['res.users'].create({
-            'name': 'Participant A', 'login': 'rollout_participant_a'})
+            'name': 'Participant A', 'login': 'rollout_participant_a',
+            'company_id': cls.env.company.id,
+            'company_ids': [(6, 0, [cls.env.company.id])],
+        })
         cls.user_b = cls.env['res.users'].create({
-            'name': 'Participant B', 'login': 'rollout_participant_b'})
+            'name': 'Participant B', 'login': 'rollout_participant_b',
+            'company_id': cls.env.company.id,
+            'company_ids': [(6, 0, [cls.env.company.id])],
+        })
         cls.outsider = cls.env['res.users'].create({
-            'name': 'Outsider', 'login': 'rollout_outsider'})
+            'name': 'Outsider', 'login': 'rollout_outsider',
+            'company_id': cls.env.company.id,
+            'company_ids': [(6, 0, [cls.env.company.id])],
+        })
 
         cls.project = cls.env['rollout.project'].create({
             'name': 'Test Rollout',
@@ -329,7 +338,10 @@ class TestRolloutPush(TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         cls.user = cls.env['res.users'].create({
-            'name': 'Push User', 'login': 'push_user'})
+            'name': 'Push User', 'login': 'push_user',
+            'company_id': cls.env.company.id,
+            'company_ids': [(6, 0, [cls.env.company.id])],
+        })
         cls.Sub = cls.env['rollout.push.subscription']
         cls.Queue = cls.env['rollout.push.queue']
 
@@ -437,9 +449,15 @@ class TestRolloutAppEndToEnd(TransactionCase):
         cls.AppLine = cls.env['rollout.app.line']
 
         cls.user = cls.env['res.users'].create({
-            'name': 'Medarbetare', 'login': 'e2e_medarbetare'})
+            'name': 'Medarbetare', 'login': 'e2e_medarbetare',
+            'company_id': cls.env.company.id,
+            'company_ids': [(6, 0, [cls.env.company.id])],
+        })
         cls.colleague = cls.env['res.users'].create({
-            'name': 'Kollega', 'login': 'e2e_kollega'})
+            'name': 'Kollega', 'login': 'e2e_kollega',
+            'company_id': cls.env.company.id,
+            'company_ids': [(6, 0, [cls.env.company.id])],
+        })
 
         cls.project = cls.env['rollout.project'].create({
             'name': 'E2E Project',

@@ -19,9 +19,15 @@ class TestRolloutAppGamification(TransactionCase):
         cls.AppLine = cls.env['rollout.app.line']
 
         cls.user_a = cls.env['res.users'].create({
-            'name': 'Gami A', 'login': 'gami_a'})
+            'name': 'Gami A', 'login': 'gami_a',
+            'company_id': cls.env.company.id,
+            'company_ids': [(6, 0, [cls.env.company.id])],
+        })
         cls.user_b = cls.env['res.users'].create({
-            'name': 'Gami B', 'login': 'gami_b'})
+            'name': 'Gami B', 'login': 'gami_b',
+            'company_id': cls.env.company.id,
+            'company_ids': [(6, 0, [cls.env.company.id])],
+        })
 
         cls.project = cls.env['rollout.project'].create({
             'name': 'Gami Project',

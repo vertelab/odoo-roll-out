@@ -21,7 +21,10 @@ class TestRolloutAppCoin(TransactionCase):
         cls.CoinTracking = cls.env['gamification.coin.tracking']
 
         cls.user = cls.env['res.users'].create({
-            'name': 'Coin Participant', 'login': 'coin_participant'})
+            'name': 'Coin Participant', 'login': 'coin_participant',
+            'company_id': cls.env.company.id,
+            'company_ids': [(6, 0, [cls.env.company.id])],
+        })
         cls.project = cls.env['rollout.project'].create({
             'name': 'Coin Project',
             'customer_id': cls.env['res.partner'].create(
